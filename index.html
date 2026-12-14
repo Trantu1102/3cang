@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Người chiến sĩ mùa đông năm 1946</title>
+<meta name="description" content="Mũ calo, áo trấn thủ, phù hiệu Đoàn Thủ đô và bom ba càng: trang bị của người chiến sĩ Quân đội quốc gia Việt Nam trong 60 ngày đêm bảo vệ Hà Nội.">
+<!-- Thẻ chia sẻ: khi đăng lên máy chủ, đổi og:image sang đường dẫn tuyệt đối (https://...) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Người chiến sĩ mùa đông năm 1946">
+<meta property="og:description" content="Mũ calo, áo trấn thủ, phù hiệu Đoàn Thủ đô và bom ba càng: trang bị của người chiến sĩ Quân đội quốc gia Việt Nam trong 60 ngày đêm bảo vệ Hà Nội.">
+<meta property="og:image" content="assets/img/chia-se.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mô hình 3D chiến sĩ ôm bom ba càng">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%98%85%3C/text%3E%3C/svg%3E">
+<script>
+  // Chỉ ẩn chữ để làm hiệu ứng khi script thực sự chạy; quá 4 giây không chạy thì hiện hết chữ.
+  document.documentElement.className = 'js';
+  setTimeout(function () { if (!window.__storyReady) document.documentElement.className = 'no-js'; }, 4000);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,500;1,700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/chien-si-3d-mo-dau.webp">
+<link rel="stylesheet" href="assets/style.css?v=32">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<a class="skip" href="#c-mo">Bỏ qua phần mở đầu, đọc bài</a>
+<div id="progress" aria-hidden="true"><span></span></div>
+<nav id="chapters" aria-label="Mục lục bài viết">
+  <a href="#c-mo" data-label="Người chiến sĩ 1946" aria-label="Người chiến sĩ 1946"></a>
+  <a href="#c-calo" data-label="Mũ calo" aria-label="Mũ calo"></a>
+  <a href="#c-ao" data-label="Áo trấn thủ" aria-label="Áo trấn thủ"></a>
+  <a href="#c-phuhieu" data-label="Phù hiệu Trung đoàn Thủ đô" aria-label="Phù hiệu Trung đoàn Thủ đô"></a>
+  <a href="#c-bom" data-label="Bom ba càng" aria-label="Bom ba càng"></a>
+</nav>
+
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- Hình khối dùng chung cho các sơ đồ áo trấn thủ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="tram" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="none" stroke="rgba(35,29,22,.45)" stroke-width="1.2"/></pattern>
+  <path id="panelF" d="M20,30 L68,16 Q100,52 132,16 L180,30 L184,74 Q166,84 166,110 L170,250 L30,250 L34,110 Q34,84 16,74 Z"/>
+  <path id="panelB" d="M20,30 L68,16 Q100,30 132,16 L180,30 L184,74 Q166,84 166,110 L170,250 L30,250 L34,110 Q34,84 16,74 Z"/>
+</defs></svg>
+
+<!-- Hình của từng chương: cố định, chỉ hiện ở các trang mở chương -->
+<div id="kit" aria-hidden="true">
+  <div class="kv kv-photo" data-part="calo"><img src="assets/img/chien-si-mu-calo.jpg" width="526" height="828" alt="" loading="lazy" decoding="async"></div>
+  <div class="kv kv-vest" data-part="ao"><svg viewBox="-8 0 216 268" aria-hidden="true">
+      <defs>
+        <linearGradient id="kvG" x1="0" x2="1"><stop offset="0" stop-color="#6d5a35"/><stop offset=".3" stop-color="#c9b27c"/><stop offset=".62" stop-color="#b39a64"/><stop offset="1" stop-color="#57472a"/></linearGradient>
+        <radialGradient id="kvS" cx=".42" cy=".35" r=".8"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+        <pattern id="kvQ" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#fff" fill-opacity=".05"/><path d="M0,0H20M0,0V20" stroke="#3d3018" stroke-width="1.6" stroke-dasharray="3 1.6"/><path d="M1.5,1.5H20M1.5,1.5V20" stroke="#f3e2b4" stroke-opacity=".45" stroke-width="1"/></pattern>
+      </defs>
+      <path d="M62,18 Q100,-2 138,18 Q100,34 62,18Z" fill="#2c2313"/>
+      <use href="#panelF" fill="url(#kvG)"/><use href="#panelF" fill="url(#kvQ)"/><use href="#panelF" fill="url(#kvS)"/>
+      <use href="#panelF" fill="none" stroke="#e2cd98" stroke-width="3.5" stroke-linejoin="round"/><use href="#panelF" fill="none" stroke="#4a3b20" stroke-width="1"/>
+      <g fill="#2b2110" stroke="#e9d7a8" stroke-width="1.2"><circle cx="158" cy="30" r="4.2"/><circle cx="162" cy="134" r="4.2"/><circle cx="162.500" cy="174" r="4.2"/><circle cx="163" cy="214" r="4.2"/></g>
+    </svg></div>
+  <div class="kv kv-photo" data-part="phuhieu"><img src="assets/img/phu-hieu-doan-thu-do.jpg" width="768" height="960" alt="" loading="lazy" decoding="async"></div>
+  <div class="kv kv-model" data-part="bom"><img src="assets/img/chien-si-3d-bom.webp" width="900" height="975" alt="" loading="lazy" decoding="async"></div>
+</div>
+
+<!-- ================= MỞ ĐẦU ================= -->
+<header class="hero" data-scene="city">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <img class="hero-fig" src="assets/img/chien-si-3d-mo-dau.webp" width="1300" height="1125" alt="Chiến sĩ quỳ gối, hai tay ôm bom ba càng (hình dựng từ mô hình 3D)" fetchpriority="high" decoding="async">
+  <div class="hero-inner">
+    <p class="kicker" data-depth="0.25">Hà Nội · mùa đông 1946</p>
+    <h1 data-depth="0.15">Người chiến&nbsp;sĩ<br><em>mùa đông năm 1946</em></h1>
+    <p class="hero-by" id="heroBy" data-depth="0.1" hidden></p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>Cuộn để đọc</span><i></i></div>
+</header>
+
+<main>
+<section class="paper" id="c-mo">
+  <div class="col">
+    <p class="lede reveal"><span class="dropcap">N</span>hững bức ảnh tư liệu về các chiến sĩ Việt Nam trong cuộc đối đầu với quân đội Pháp mùa đông năm 1946 cho ta thấy một đội quân với vũ khí ít ỏi, trang phục nhiều kiểu khác nhau, nhiều người giày dép không có. Nhưng đoàn quân ấy có chung lòng yêu nước và ý chí căm thù giặc, đã lập nên kỳ tích: cầm chân đội quân nhà nghề đông đảo của Pháp suốt 2 tháng trong nội thành Hà Nội.</p>
+  </div>
+
+  <!-- Ảnh có điểm chú thích -->
+  <figure class="hot-fig reveal" id="hf-hangdau">
+    <div class="hot-wrap">
+      <img src="assets/img/bon-chien-si-hang-dau.jpg" width="498" height="363" alt="Bốn chiến sĩ cảm tử quân Hà Nội vác khẩu súng máy thu được của giặc ở ngã tư Hàng Đậu" decoding="async">
+      <button type="button" class="hs" style="--x:7%;--y:12%" data-t="18,27" aria-describedby="hd-1"><b>1</b></button>
+      <button type="button" class="hs" style="--x:43%;--y:9%" data-t="42.5,26" aria-describedby="hd-2"><b>2</b></button>
+      <button type="button" class="hs" style="--x:64%;--y:20%" data-t="57.5,37" aria-describedby="hd-3"><b>3</b></button>
+      <button type="button" class="hs" style="--x:6%;--y:62%" data-t="17,63" aria-describedby="hd-4"><b>4</b></button>
+      <button type="button" class="hs" style="--x:8%;--y:90%" data-t="21.5,94" aria-describedby="hd-5"><b>5</b></button>
+    </div>
+    <ol class="hot-legend">
+      <li id="hd-1">Khẩu súng máy thu được của giặc</li>
+      <li id="hd-2">Mũ calo – ba chiến sĩ trong ảnh đội loại mũ này</li>
+      <li id="hd-3">Mũ nan, giống mũ bộ đội dùng đến chiến dịch Điện Biên Phủ</li>
+      <li id="hd-4">Áo ngắn tay, quần sooc</li>
+      <li id="hd-5">Đi đất, không có giày dép</li>
+    </ol>
+    <figcaption>Bốn chiến sĩ cảm tử quân Hà Nội vác khẩu súng máy thu được của giặc ở ngã tư Hàng Đậu về vị trí chiến đấu. – Ảnh tư liệu. <span class="hint">Bấm vào các số trên ảnh để xem chú thích.</span></figcaption>
+  </figure>
+
+  <div class="col">
+    <p class="reveal">Có thể nhìn rõ về hình ảnh những chiến sĩ Quân đội quốc gia Việt Nam 80 năm về trước, qua bức ảnh tư liệu chụp 4 chiến sĩ cảm tử quân Hà Nội đang vác khẩu súng máy thu được của giặc ở ngã tư Hàng Đậu về vị trí chiến đấu. Trong ảnh, ta thấy 3 chiến sĩ đội mũ calo, một người đội mũ nan hình dáng như chiếc mũ của bộ đội ta sử dụng đến tận chiến dịch Điện Biên Phủ. Một chiến sĩ mặc áo ngắn tay, quần sooc, ba người còn lại mặc quần áo dài tay, trong đó có một người mặc thêm áo trấn thủ ra bên ngoài. Hai người nhìn rõ chân thì đều đi đất chứ không có giày, dép.</p>
+    <p class="reveal">Qua những hình ảnh tư liệu để lại, có thể thấy hình ảnh tiêu biểu nhất của người chiến sĩ của đơn vị bảo vệ Hà Nội - Trung đoàn Thủ đô (đơn vị được thành lập tháng 1/1947), sẽ là: chiếc mũ calo, bộ quần áo kaki, bên ngoài lót thêm lớp áo trấn thủ. Với những chiến sĩ trong đội quyết tử, đầu được trang bị thêm mũ sắt, chân đi giày hoặc ghệt, lưng có thêm thắt lưng da. Qua các hiện vật lưu giữ trong các bảo tàng, có thể thấy thêm các chiến sĩ còn được phát những chiếc phù hiệu của “Đoàn Thủ đô” đúc bằng đồng, nhưng chắc rằng không đủ để cấp phát cho mỗi chiến sĩ một chiếc.</p>
+    <p class="reveal">Chúng ta cùng tìm hiểu những trang bị này của người chiến sĩ Quân đội quốc gia Việt Nam 80 năm về trước.</p>
+  </div>
+
+  <!-- Tên gọi của quân đội -->
+  <figure class="names reveal" aria-label="Các tên gọi của quân đội">
+    <ol>
+      <li><small>Trước 11/1945</small><b>Việt Nam giải phóng quân</b></li>
+      <li><small>Từ 11/1945</small><b>Vệ quốc quân</b></li>
+      <li><small>Từ 22/5/1946 · Sắc lệnh 71-SL</small><b>Quân đội quốc gia Việt Nam</b></li>
+    </ol>
+  </figure>
+
+  <div class="col">
+    <p class="reveal">Ngày 22/5/1946, Chủ tịch Hồ Chí Minh ký Sắc lệnh số 71-SL ấn định, đổi tên Vệ quốc quân thành Quân đội quốc gia Việt Nam. Cái tên gọi “Vệ quốc quân” được sử dụng từ tháng 11/1945, thay thế tên gọi Việt Nam giải phóng quân để tránh sự khiêu khích của quân đội Tưởng Giới Thạch. Cái tên này đã trở nên quen thuộc với người dân, kể cả trong các đơn vị quân đội. Do đó, đến ngày Toàn quốc kháng chiến, nhiều người vẫn gọi người chiến sĩ bộ đội là anh Vệ quốc quân. Biểu trưng của Trung đoàn Thủ đô cũng vẫn ghi dòng chữ VNVQĐ (Việt Nam Vệ Quốc Đoàn).</p>
+  </div>
+</section>
+
+<figure class="wide-photo framed">
+  <div class="wp-img"><img src="assets/img/ve-quoc-mua-dong-1946.jpg" width="831" height="488" alt="Vệ quốc quân mùa đông năm 1946" loading="lazy" decoding="async"></div>
+  <figcaption>Vệ quốc quân trong mùa đông năm 1946. – Ảnh tư liệu: Wikimedia Commons</figcaption>
+</figure>
+
+<!-- ================= 01 MŨ CALO ================= -->
+<section class="opener" id="c-calo" data-scene="evening" data-part="calo">
+  <div class="op-inner">
+    <p class="op-num">01 <span>/ 04</span></p>
+    <h2>Mũ calo</h2>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="col">
+    <p class="reveal">Đặc điểm dễ nhận nhất của những chiến sĩ Vệ quốc quân và Quân đội quốc gia Việt Nam năm 1946 chính là chiếc mũ calo. Xem ảnh lễ duyệt binh chung Việt - Pháp ngày 22/3/1946 tại khu vực Vườn hoa Canh Nông (nay là Vườn hoa Lenin, đối diện Cột cờ Hà Nội), có thể thấy đội tiêu binh của quân đội ta đều mặc đồng phục kaki, đi giày cổ cao, đội mũ calo màu sẫm (theo các nhân chứng đương thời thì là mũ bằng dạ, màu tím than), tất cả đều đeo phù hiệu hình tròn, lớn hơn đồng xu, có hình nền đỏ sao vàng phía trước mũ.</p>
+    <p class="reveal">Chiếc mũ calo được sử dụng làm mũ đồng phục của quân đội ta, có lẽ nhờ tính tiện lợi, gọn nhẹ và phù hợp với hoàn cảnh thiếu thốn lúc bấy giờ. Có lẽ kiểu mũ này chúng ta cũng học hỏi từ mẫu mũ của quân đội Pháp. Tên gọi “calot” chỉ loại mũ không có vành, phía đỉnh được bóp lại ở trước và sau. Nhiều người gọi đây là kiểu mũ “chào mào”, vì phần chóp mũ dựng thành góc nhọn, giống như chiếc mào của loài chim này.</p>
+  </div>
+
+  <figure class="fig wide reveal">
+    <div class="pframe land"><img src="assets/img/giap-leclerc-1946.jpg" width="1280" height="853" alt="Võ Nguyên Giáp và tướng Philippe Leclerc trên một đường phố Hà Nội, tháng 3-1946" loading="lazy" decoding="async" data-parallax=".1"></div>
+    <figcaption>Võ Nguyên Giáp và tướng Philippe Leclerc trên một đường phố Hà Nội, tháng 3-1946. – Ảnh tư liệu: Wikimedia Commons</figcaption>
+  </figure>
+
+  <div class="col">
+    <p class="reveal">Xem ảnh lễ duyệt binh chung Việt - Pháp nói trên, ta thấy nhiều binh sĩ Pháp đội kiểu mũ này, bên cạnh một số đội mũ nồi, còn riêng Đại tướng Philippe Leclerc de Hauteclocque thì đội mũ lưỡi trai kiểu cao. Quân đội Nhật Bản và quân đội Tưởng Giới Thạch lúc đó đều đội mũ lưỡi trai.</p>
+    <p class="reveal">Cũng đúng ngày 22/3/1946, Chủ tịch Hồ Chí Minh đã ký ban hành Sắc lệnh số 33-SL, ấn định các cấp bậc, quân phục, phù hiệu, cấp hiệu cho lục quân của toàn quốc. Theo đó, tất cả quân nhân đều dùng phù hiệu đính trên mũ hình tròn, có màu đỏ tươi của quốc kỳ. Với binh sĩ, phù hiệu không có vành, bậc hạ sĩ quan có thêm vành màu bạc, cấp úy và tá thì có thêm vành vàng tròn, còn bậc tướng sẽ thay vành vàng bằng hai cành tùng buộc vào nhau.</p>
+  </div>
+
+  <!-- Phù hiệu theo Sắc lệnh 33-SL -->
+  <figure class="ranks reveal" id="ranks">
+    <p class="fig-title">Phù hiệu trên mũ theo Sắc lệnh 33-SL</p>
+    <div class="rank-row" role="tablist" aria-label="Chọn cấp bậc">
+      <button type="button" role="tab" class="rank" data-r="binh" aria-selected="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" class="rb-red"/><path class="rb-star" d="M50,31 L55,45 L70,45 L58,54 L62,68 L50,59 L38,68 L42,54 L30,45 L45,45 Z"/></svg>
+        <b>Binh sĩ</b><span>không có vành</span>
+      </button>
+      <button type="button" role="tab" class="rank" data-r="ha" aria-selected="false">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" class="rb-silver"/><circle cx="50" cy="50" r="30" class="rb-red"/><path class="rb-star" d="M50,31 L55,45 L70,45 L58,54 L62,68 L50,59 L38,68 L42,54 L30,45 L45,45 Z"/></svg>
+        <b>Hạ sĩ quan</b><span>vành màu bạc</span>
+      </button>
+      <button type="button" role="tab" class="rank" data-r="uy" aria-selected="false">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" class="rb-gold"/><circle cx="50" cy="50" r="30" class="rb-red"/><path class="rb-star" d="M50,31 L55,45 L70,45 L58,54 L62,68 L50,59 L38,68 L42,54 L30,45 L45,45 Z"/></svg>
+        <b>Cấp úy và tá</b><span>vành vàng tròn</span>
+      </button>
+      <button type="button" role="tab" class="rank" data-r="tuong" aria-selected="false">
+        <svg viewBox="0 0 100 100">
+          <g class="rb-pine"><path d="M30,84 Q14,56 26,24"/><path d="M70,84 Q86,56 74,24"/>
+            <path d="M24,74 l-8,-4 M20,62 l-9,-2 M19,50 l-9,0 M21,38 l-8,2 M24,28 l-6,4 M27,78 l4,-7 M24,66 l6,-5 M23,54 l7,-3 M24,42 l7,-1 M26,31 l6,1"/>
+            <path d="M76,74 l8,-4 M80,62 l9,-2 M81,50 l9,0 M79,38 l8,2 M76,28 l6,4 M73,78 l-4,-7 M76,66 l-6,-5 M77,54 l-7,-3 M76,42 l-7,-1 M74,31 l-6,1"/>
+            <path d="M40,86 L50,80 L60,86" class="rb-tie"/></g>
+          <circle cx="50" cy="50" r="27" class="rb-red"/><path class="rb-star" d="M50,33 L54.5,45.5 L68,45.5 L57,53.5 L61,66 L50,58 L39,66 L43,53.5 L32,45.5 L45.5,45.5 Z"/>
+        </svg>
+        <b>Bậc tướng</b><span>hai cành tùng buộc vào nhau</span>
+      </button>
+    </div>
+    <figcaption>Hình minh họa theo mô tả của Sắc lệnh 33-SL ngày 22/3/1946. Bấm từng phù hiệu để so sánh.</figcaption>
+  </figure>
+
+  <div class="duo-fig">
+    <figure class="fig reveal">
+      <div class="pframe tall"><img src="assets/img/chien-si-mu-calo.jpg" width="526" height="828" alt="Chiến sĩ đội mũ calo có phù hiệu hình tròn ngôi sao phía trước" loading="lazy" decoding="async"></div>
+      <figcaption>Chiến sĩ đội mũ calo, phía trước mũ là phù hiệu tròn hình ngôi sao. – Ảnh tư liệu</figcaption>
+    </figure>
+    <div class="col-in">
+      <p class="reveal">Dù quân đội lúc đó chưa có đầy đủ quân phục và trong cấp bậc sĩ quan, thì chiếc phù hiệu đã xuất hiện trên mũ calo của các chiến sĩ từ trước khi sắc lệnh ban hành, ở trên phần trước trán của bộ đội.</p>
+      <p class="reveal">Ngoài mẫu mũ calo dạ màu tím than, hình ảnh tư liệu còn cho thấy các chiến sĩ ta đội mũ calo vải màu vàng. Tự vệ chiến đấu thành thì đội đủ loại mũ, trong đó có cả mũ calo, đeo phù hiệu Tự vệ hình vuông, cũng nền đỏ có ngôi sao vàng.</p>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="reveal">Trong Bảo tàng Lịch sử quốc gia đang lưu giữ kỷ vật là chiếc mũ calo Vệ quốc đoàn, làm bằng chất liệu dạ tím đã bạc màu. Phù hiệu tròn hình ngôi sao trên nền đỏ được thêu trên mũ cũng bạc màu thời gian.</p>
+  </div>
+
+  <figure class="hot-fig reveal" id="hf-hienvat">
+    <div class="hot-wrap">
+      <img src="assets/img/hien-vat-mu-calo-phu-hieu.jpg" width="720" height="506" alt="Mũ calo, phù hiệu và áo của chiến sĩ Trung đoàn Thủ đô trưng bày trong bảo tàng" loading="lazy" decoding="async">
+      <button type="button" class="hs" style="--x:38%;--y:30%" data-t="29,42" aria-describedby="hv-1"><b>1</b></button>
+      <button type="button" class="hs" style="--x:81%;--y:50%" data-t="70,57" aria-describedby="hv-2"><b>2</b></button>
+    </div>
+    <ol class="hot-legend">
+      <li id="hv-1">Mũ calo dạ, phù hiệu tròn phía trước</li>
+      <li id="hv-2">Phù hiệu Đoàn Thủ đô trên dải vải đỏ</li>
+    </ol>
+    <figcaption>Mũ calo, phù hiệu và áo của chiến sĩ Trung đoàn Thủ đô sử dụng trong 60 ngày đêm chiến đấu tại Hà Nội (12/1946 – 2/1947), hiện vật trưng bày trong bảo tàng. – Ảnh tư liệu</figcaption>
+  </figure>
+
+  <div class="col">
+    <p class="callout reveal"><strong>Tuy nhiên, mũ calo dùng để đội lúc làm nhiệm vụ thông thường, huấn luyện, nghi lễ thì phù hợp. Trong những bức ảnh các đội viên quyết tử chiến đấu trên đường phố Hà Nội, đa số chiến sĩ đội mũ sắt thu được của đối phương, vì loại mũ này có tác dụng bảo vệ tốt hơn.</strong></p>
+  </div>
+</section>
+
+<!-- ================= 02 ÁO TRẤN THỦ ================= -->
+<section class="opener" id="c-ao" data-scene="blackout" data-part="ao">
+  <div class="op-inner">
+    <p class="op-num">02 <span>/ 04</span></p>
+    <h2>Áo trấn&nbsp;thủ</h2>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="col">
+    <p class="reveal">Trong những bức ảnh những cảm tử quân đương đầu với quân Pháp trên đường phố Hà Nội mùa đông năm 1946 và sang đầu năm 1947, có thể thấy nhiều chiến sĩ mặc trên mình chiếc áo trấn thủ.</p>
+    <p class="reveal">Chiếc áo trấn thủ được trang bị cho bộ đội từ mùa đông năm 1946. Đây là mẫu áo rất đơn giản, ngắn đến thắt lưng, cổ tròn, không có tay áo nhưng đủ ủ ấm tương đối cho người mặc. Áo gồm có hai mảnh: mảnh trước và mảnh sau, nối liền nhau ở cạnh sườn và một bên vai. Cạnh sườn và trên vai bên kia thì cài cúc. Mỗi mảnh áo may hai lần vải, ở giữa nhồi bông, được may chần các đường chéo thành những hình quả trám. Mẫu áo này gọn gàng, giữ nhiệt tốt, lại bó sát người, thuận tiện cho chiến sĩ khi tham gia chiến đấu, không vướng víu như các loại áo khoác, áo choàng.</p>
+  </div>
+
+  <!-- Cấu tạo áo trấn thủ -->
+  <figure class="vest reveal" id="vest">
+    <p class="fig-title">Cấu tạo chiếc áo trấn thủ</p>
+    <svg class="dg-ngang" viewBox="-40 0 720 362" role="img" aria-label="Sơ đồ áo trấn thủ gồm mảnh trước và mảnh sau, nối liền ở một bên sườn và vai, bên kia cài cúc; mỗi mảnh hai lớp vải, giữa nhồi bông, chần hình quả trám">
+      <g class="v-back"><use href="#panelB" class="v-panel"/><use href="#panelB" class="v-tram"/>
+        <g class="v-seam-b"><path d="M180,30 L132,16" class="v-seam"/><path d="M170,250 L166,110" class="v-seam"/></g>
+        <text x="100" y="275" class="v-lab">Mảnh sau</text></g>
+      <g class="v-front"><use href="#panelF" class="v-panel"/><use href="#panelF" class="v-tram"/>
+        <path d="M20,30 L68,16" class="v-seam"/><path d="M30,250 L34,110" class="v-seam"/>
+        <g class="v-btn"><circle cx="158" cy="30" r="4"/><circle cx="160" cy="130" r="4"/><circle cx="161" cy="170" r="4"/><circle cx="162" cy="210" r="4"/></g>
+        <text x="100" y="275" class="v-lab">Mảnh trước</text></g>
+      <g class="v-notes">
+        <g class="v-note n1"><path d="M108,44 L150,61"/><text x="-40" y="38">Nối liền một bên vai</text></g>
+        <g class="v-note n2"><path d="M100,204 L138,216"/><text x="-40" y="198">Nối liền cạnh sườn</text></g>
+        <g class="v-note n3"><path d="M270,66 L292,30"/><text x="286" y="24">Vai bên kia cài cúc</text></g>
+        <g class="v-note n4"><path d="M273,212 L304,334"/><text x="306" y="350">Sườn bên kia cài cúc</text></g>
+      </g>
+    </svg>
+    <svg class="dg-doc" viewBox="0 0 360 330" role="img" aria-label="Sơ đồ áo trấn thủ gồm mảnh trước và mảnh sau, nối liền ở một bên sườn và vai, bên kia cài cúc; mỗi mảnh hai lớp vải, giữa nhồi bông, chần hình quả trám">
+      <g transform="translate(2,50) scale(.84)"><use href="#panelF" class="v-panel"/><use href="#panelF" class="v-tram"/>
+        <path d="M20,30 L68,16" class="v-seam"/><path d="M30,250 L34,110" class="v-seam"/>
+        <g class="v-btn"><circle cx="158" cy="30" r="4"/><circle cx="160" cy="130" r="4"/><circle cx="161" cy="170" r="4"/><circle cx="162" cy="210" r="4"/></g>
+        <text x="100" y="275" class="v-lab">Mảnh trước</text></g>
+      <g transform="translate(190,50) scale(.84)"><use href="#panelB" class="v-panel"/><use href="#panelB" class="v-tram"/>
+        <g class="v-seam-b"><path d="M180,30 L132,16" class="v-seam"/><path d="M170,250 L166,110" class="v-seam"/></g>
+        <text x="100" y="275" class="v-lab">Mảnh sau</text></g>
+      <g class="v-notes">
+        <g class="v-note n1"><path d="M40,30 L40,64"/><text x="4" y="22">Nối liền một bên vai</text></g>
+        <g class="v-note n3"><path d="M190,48 L139,72"/><text x="196" y="46">Vai bên kia cài cúc</text></g>
+        <g class="v-note n2"><path d="M29,252 L40,302"/><text x="4" y="320">Nối liền cạnh sườn</text></g>
+        <g class="v-note n4"><path d="M140,228 L196,302"/><text x="196" y="320">Sườn bên kia cài cúc</text></g>
+      </g>
+    </svg>
+    <div class="layers" aria-label="Mỗi mảnh áo: hai lần vải, ở giữa nhồi bông">
+      <div class="ly ly-a"><span>Vải</span></div>
+      <div class="ly ly-b"><span>Bông</span></div>
+      <div class="ly ly-c"><span>Vải</span></div>
+      <p>Mỗi mảnh: hai lần vải, giữa nhồi bông, chần chéo hình quả trám</p>
+    </div>
+    <button type="button" class="pill" id="vestBtn" aria-pressed="false">Tách hai mảnh áo</button>
+    <figcaption>Hình minh họa theo mô tả trong bài.</figcaption>
+  </figure>
+
+  <div class="col">
+    <p class="reveal">Chiếc áo ra đời từ cuộc vận động “Mùa đông binh sĩ” để huy động nguồn lực may trang phục, áo ấm cho bộ đội. Cuộc vận động được tiến hành chiều ngày 17/11/1946, tại Nhà hát Lớn Hà Nội, do Hội Liên hiệp Quốc dân Việt Nam tổ chức. Chủ tịch Hồ Chí Minh và các thành viên Chính phủ đã đích thân đến dự, và tại đây, Người đã đem chiếc áo len của mình để góp vào quỹ vận động “Mùa đông binh sĩ”. Chiếc áo được ban tổ chức tiến hành bán đấu giá, và ông Trương Văn Thìn, chủ một cửa hiệu bánh ngọt có tiếng ở Hà Nội, đã giành được quyền sở hữu chiếc áo với giá 3.500 đồng Đông Dương (tương đương với giá trị của 200 cây vàng lúc bấy giờ). Chỉ tính riêng trong hai ngày 16 và 17/11/1946, nhân dân Thủ đô Hà Nội đã quyên góp được trên 30 vạn đồng Đông Dương và một số len, bông đủ làm trên 50.000 lõi bông và vỏ áo trấn thủ. Nhiều liên đoàn thợ may của thành phố đã xung phong đảm nhận khâu may hàng vạn bộ áo trấn thủ không lấy tiền. Nhờ có số tiền này, Ủy ban vận động đã mua vải và may được rất nhiều tấm áo ấm cho bộ đội.</p>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b>17/11</b><span>1946 – vận động “Mùa đông binh sĩ” tại Nhà hát Lớn Hà Nội</span></div>
+    <div class="stat"><b data-count="3500" data-sep=".">3.500</b><span>đồng Đông Dương – giá chiếc áo len của Chủ tịch Hồ Chí Minh, bằng 200 cây vàng</span></div>
+    <div class="stat"><b data-count="30">30</b><span>vạn đồng Đông Dương quyên góp trong hai ngày 16 và 17/11/1946</span></div>
+    <div class="stat"><b data-count="50000" data-sep=".">50.000</b><span>lõi bông và vỏ áo trấn thủ</span></div>
+  </div>
+
+  <div class="col">
+    <p class="reveal">Về mẫu áo trấn thủ, các tài liệu cho biết, Quân nhu cục, tiền thân của ngành Quân nhu Tổng cục Hậu cần quân đội, cùng với các nhà may ở phố Hàng Trống Hà Nội, đã nghiên cứu sản xuất ra kiểu áo này, với tiêu chí dễ may, chi phí thấp, kiểu dáng giản dị nhưng ấm áp, lại thuận tiện khi hành quân và đặc biệt thuận lợi khi chiến đấu.</p>
+    <p class="reveal">Kiểu áo trấn thủ ra đời nhanh chóng được phổ biến rộng rãi trong nhân dân và được cán bộ, chiến sĩ rất ưa chuộng. Phong trào toàn dân may áo trấn thủ ủng hộ bộ đội được diễn ra sôi nổi, mạnh mẽ và thực sự trở thành một cuộc vận động quần chúng rộng khắp mọi nơi, mọi ngành, mọi giới.</p>
+  </div>
+
+  <div class="word reveal" aria-hidden="true">
+    <div><b>Trấn</b><span>giữ gìn, làm cho yên</span></div>
+    <i>+</i>
+    <div><b>Thủ</b><span>giữ</span></div>
+    <i>=</i>
+    <div class="word-r"><b>Trấn thủ</b><span>giữ gìn bờ cõi</span></div>
+  </div>
+
+  <div class="col">
+    <p class="reveal">Theo giải thích của các nhà nghiên cứu, tên gọi của áo “trấn thủ” xuất phát từ nghĩa của từ Hán Việt, trong đó “Trấn” có nghĩa là “giữ gìn, làm cho yên”, “thủ” cũng có nghĩa là “giữ”. “Trấn thủ” có nghĩa gốc là “giữ gìn bờ cõi”, rất phù hợp với trang phục dành cho quân đội của một đất nước vừa giành được độc lập nhưng vẫn đang bước vào nguy cơ của một cuộc chiến tranh khó tránh khỏi.</p>
+    <p class="reveal">Chiếc áo trấn thủ đã trở thành hình ảnh quen thuộc của người chiến sĩ Quân đội nhân dân Việt Nam trong suốt cuộc kháng chiến chống Pháp. Trong những năm chiến tranh, do điều kiện khó khăn, nguyên liệu may áo hiếm, nhất là thiếu bông. Khi đó, các nhà may, thợ may đã dùng lông vịt, vỏ cây sui đập dập, phơi khô để thay bông. Khi thiếu cúc, dây vải được dùng để thay thế.</p>
+  </div>
+</section>
+
+<!-- ================= 03 PHÙ HIỆU ================= -->
+<section class="opener" id="c-phuhieu" data-scene="evening" data-part="phuhieu">
+  <div class="op-inner">
+    <p class="op-num">03 <span>/ 04</span></p>
+    <h2 class="h2-dai">Phù hiệu Trung&nbsp;đoàn Thủ&nbsp;đô</h2>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="badge-grid">
+    <figure class="hot-fig badge-fig reveal" id="hf-phuhieu">
+      <div class="hot-wrap">
+        <img src="assets/img/phu-hieu-doan-thu-do.jpg" width="768" height="960" alt="Phù hiệu Đoàn Thủ đô bằng đồng gắn trên tấm vải đỏ có ngôi sao vàng" loading="lazy" decoding="async">
+        <button type="button" class="hs" style="--x:88%;--y:8%" data-t="69,15" aria-describedby="ph-1"><b>1</b></button>
+        <button type="button" class="hs" style="--x:11%;--y:32%" data-t="36,35" aria-describedby="ph-2"><b>2</b></button>
+        <button type="button" class="hs" style="--x:11%;--y:44%" data-t="36,43" aria-describedby="ph-3"><b>3</b></button>
+        <button type="button" class="hs" style="--x:88%;--y:86%" data-t="65,68" aria-describedby="ph-4"><b>4</b></button>
+        <button type="button" class="hs" style="--x:11%;--y:64%" data-t="38,63" aria-describedby="ph-5"><b>5</b></button>
+      </div>
+      <ol class="hot-legend">
+        <li id="ph-1">Tấm vải đỏ có đính hình ngôi sao vàng</li>
+        <li id="ph-2">Chữ VNVQĐ (Việt Nam Vệ quốc đoàn)</li>
+        <li id="ph-3">Chữ “Đoàn Thủ đô”</li>
+        <li id="ph-4">Hình Tháp Rùa</li>
+        <li id="ph-5">Cành nguyệt quế ở hai bên</li>
+      </ol>
+      <figcaption>Phù hiệu “Đoàn Thủ đô” bằng đồng gắn trên tấm vải đỏ có ngôi sao vàng. – Ảnh tư liệu</figcaption>
+    </figure>
+    <div class="col-in">
+      <p class="reveal">Bảo tàng Lịch sử quốc gia hiện đang lưu trữ hiện vật “Phù hiệu Trung đoàn Thủ đô”. Phù hiệu được đúc (hoặc dập) bằng chất liệu đồng, phía trên có chữ VNVQĐ (Việt Nam Vệ quốc đoàn), hàng dưới là chữ “Đoàn Thủ đô”, phía dưới có hình Tháp Rùa, hai bên là cành nguyệt quế. Được biết phù hiệu do ông Nguyễn Văn Cốc ở phố Hàng Thiếc đã thiết kế và dập thành. Phù hiệu được các chiến sĩ đeo trên áo ở cánh tay trái.</p>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="reveal">Theo lời kể của Đại tá Nguyễn Trọng Hàm (1922 - 2019, nguyên Trung đội trưởng Trung đội 2, Tiểu đoàn 102 khu Đông thành, Trung đoàn Thủ đô, Trưởng ban liên lạc các chiến sĩ Quyết tử Liên khu I Hà Nội), thì phù hiệu được đúc để làm dấu hiệu nhận biết của các chiến sĩ Trung đoàn Thủ đô, tránh việc địch gài thám báo, Việt gian trà trộn vào đội hình của ta để thám thính, phá hoại. Phù hiệu còn được gắn trên tấm vải đỏ có đính hình ngôi sao vàng thay cho lá cờ Tổ quốc. Khi chiến đấu, các chiến sĩ đeo phù hiệu trên tay để nhận ra nhau.</p>
+  </div>
+
+  <aside class="datecard reveal">
+    <p class="dc-date"><b>14</b><span>tháng 1<br>1947</span></p>
+    <p class="dc-text">Ngày 14/1/1947, tại rạp Tố Như (phố Hàng Bạc) đã diễn ra buổi lễ động viên tinh thần quyết tử, mỗi chiến sĩ của Trung đoàn Thủ đô được phát một phù hiệu này.</p>
+  </aside>
+
+  <div class="duo-fig band-row">
+    <figure class="fig armband-fig reveal">
+      <div class="armband" role="img" aria-label="Hình minh họa băng đeo tay màu vàng có bốn chữ TĐTĐ"><span>TĐTĐ</span></div>
+      <figcaption>Hình minh họa băng đeo tay của chiến sĩ Trung đoàn Thủ đô theo mô tả hiện vật.</figcaption>
+    </figure>
+    <div class="col-in">
+      <p class="reveal">Bên cạnh phù hiệu, Bảo tàng Lịch sử quốc gia cũng đang lưu giữ hiện vật là chiếc băng đeo tay của các chiến sĩ Trung đoàn Thủ đô sử dụng trong giai đoạn bảo vệ Hà Nội. Dải băng bằng vải, màu vàng, ở giữa sơn đậm bốn chữ viết tắt TĐTĐ (Trung đoàn Thủ đô).</p>
+      <p class="reveal">Theo lời kể của Đại tá Nguyễn Trọng Hàm, trong buổi lễ quyết tử bảo vệ Liên khu I, trước bàn thờ Tổ quốc, ảnh Bác Hồ, các chiến sĩ “Quyết tử quân” còn quấn trên cổ những chiếc khăn quàng đỏ, tượng trưng cho tinh thần hy sinh vì dân tộc.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 BOM BA CÀNG ================= -->
+<section class="opener" id="c-bom" data-scene="fire" data-part="bom">
+  <div class="op-inner">
+    <p class="op-num">04 <span>/ 04</span></p>
+    <h2>Bom ba&nbsp;càng</h2>
+  </div>
+</section>
+
+<section class="paper">
+  <div class="col">
+    <p class="lede-2 reveal">Trong 60 ngày đêm chiến đấu ác liệt bảo vệ Hà Nội cuối năm 1946, nhiều chiến sĩ quyết tử quân đã ôm bom ba càng lao vào tiêu diệt xe tăng Pháp.</p>
+    <p class="reveal">Loại vũ khí này ra đời có lẽ theo ý tưởng từ loại vũ khí chống tăng cảm tử của Lục quân Đế quốc Nhật Bản trong Thế chiến II, được các xưởng quân giới của ta chế tạo tại Việt Nam vào cuối năm 1946 khi lực lượng còn thiếu vũ khí chống thiết giáp nặng. Theo tài liệu của Bảo tàng Lịch sử quốc gia, đến tháng 11/1946, Cục Quân giới (Bộ Quốc phòng) đã cấp cho Mặt trận Hà Nội ngót 100 quả bom ba càng, hơn một nửa số bom này được dành cho Liên khu I, nơi có nhiều khả năng phát huy hiệu quả diệt xe cơ giới địch.</p>
+    <p class="reveal">Loại “bom” này hoạt động nguyên lý đạn bom như đạn Bazooka, đầu có dạng hình phễu, miệng phễu đường kính 22 cm, có vành gang gắn ba càng sắt, mỗi càng dài 12 cm, do đó mới được gọi là bom “ba càng”; đáy phễu là bộ phận gây nổ, gồm hạt nổ, kim hỏa và chốt hãm an toàn; bom được lắp vào một cây gậy gỗ dài khoảng 1,2 m.</p>
+  </div>
+
+  <!-- Bản vẽ cấu tạo -->
+  <figure class="blueprint" id="blueprint">
+    <p class="tag">Cấu tạo bom ba càng</p>
+    <svg class="dg-ngang" viewBox="60 20 900 260" role="img" aria-label="Bản vẽ bom ba càng: đầu hình phễu đường kính 22 cm, vành gang gắn ba càng sắt dài 12 cm, đáy phễu là bộ phận gây nổ, cán gỗ dài khoảng 1,2 m">
+      <g class="bp-grid"><path d="M0,50 H960 M0,100 H960 M0,150 H960 M0,200 H960 M0,250 H960 M80,0 V300 M160,0 V300 M240,0 V300 M320,0 V300 M400,0 V300 M480,0 V300 M560,0 V300 M640,0 V300 M720,0 V300 M800,0 V300 M880,0 V300"/></g>
+      <g class="bp-draw">
+        <path d="M340,142 L340,158 L940,158 L940,142 Z" class="bp-pole"/>
+        <path d="M340,138 L340,162 L232,201 L232,99 Z" class="bp-funnel"/>
+        <path d="M232,94 L232,206" class="bp-rim"/>
+        <path d="M232,104 L176,104 M232,150 L176,150 M232,196 L176,196" class="bp-prong"/>
+        <path d="M322,144 h18 v12 h-18z" class="bp-det"/>
+      </g>
+      <g class="bp-dims">
+        <g class="bp-d d1"><path d="M150,99 V201 M144,99 h12 M144,201 h12"/><text x="138" y="155" text-anchor="end">Ø 22 cm</text></g>
+        <g class="bp-d d2"><path d="M176,82 H232 M176,76 v12 M232,76 v12"/><text x="204" y="70" text-anchor="middle">12 cm</text></g>
+        <g class="bp-d d3"><path d="M340,190 H940 M340,184 v12 M940,184 v12"/><text x="640" y="214" text-anchor="middle">Cán gỗ dài khoảng 1,2 m</text></g>
+      </g>
+      <g class="bp-notes">
+        <g class="bp-n n1"><path d="M232,99 L282,40"/><text x="288" y="36">Vành gang gắn ba càng sắt</text></g>
+        <g class="bp-n n2"><path d="M300,130 L370,70"/><text x="376" y="66">Đầu hình phễu</text></g>
+        <g class="bp-n n3"><path d="M331,156 L420,250"/><text x="426" y="262">Đáy phễu: hạt nổ, kim hỏa, chốt hãm an toàn</text></g>
+      </g>
+    </svg>
+    <svg class="dg-doc" viewBox="0 0 360 620" role="img" aria-label="Bản vẽ bom ba càng: đầu hình phễu đường kính 22 cm, vành gang gắn ba càng sắt dài 12 cm, đáy phễu là bộ phận gây nổ, cán gỗ dài khoảng 1,2 m">
+      <g class="bp-grid"><path d="M0,60H360M0,120H360M0,180H360M0,240H360M0,300H360M0,360H360M0,420H360M0,480H360M0,540H360M0,600H360M60,0V620M120,0V620M180,0V620M240,0V620M300,0V620"/></g>
+      <g class="bp-draw">
+        <path d="M113,186 L127,186 L127,608 L113,608 Z" class="bp-pole"/>
+        <path d="M109,186 L131,186 L166,96 L74,96 Z" class="bp-funnel"/>
+        <path d="M70,96 H170" class="bp-rim"/>
+        <path d="M78,96 V48 M120,96 V48 M162,96 V48" class="bp-prong"/>
+        <path d="M114,168 h12 v18 h-12z" class="bp-det"/>
+      </g>
+      <g class="bp-dims">
+        <g class="bp-d"><path d="M74,30 H166 M74,25 v10 M166,25 v10"/><text x="120" y="20" text-anchor="middle">Ø 22 cm</text></g>
+        <g class="bp-d"><path d="M58,48 V96 M53,48 h10 M53,96 h10"/><text x="48" y="77" text-anchor="end">12 cm</text></g>
+        <g class="bp-d"><path d="M92,190 V608 M87,190 h10 M87,608 h10"/><text x="150" y="420">Cán gỗ dài khoảng 1,2 m</text></g>
+      </g>
+      <g class="bp-notes">
+        <g class="bp-n"><path d="M170,96 L206,78"/><text x="212" y="68">Vành gang gắn</text><text x="212" y="88">ba càng sắt</text></g>
+        <g class="bp-n"><path d="M150,135 L206,135"/><text x="212" y="140">Đầu hình phễu</text></g>
+        <g class="bp-n"><path d="M126,178 L180,212"/><text x="186" y="212">Đáy phễu: hạt nổ,</text><text x="186" y="232">kim hỏa, chốt hãm</text><text x="186" y="252">an toàn</text></g>
+      </g>
+    </svg>
+    <figcaption>Hình minh họa theo mô tả trong bài.</figcaption>
+  </figure>
+
+  <div class="col">
+    <p class="reveal">Do cấu tạo đơn giản như thế nên bom cần sức người để tạo thành lực kích nổ tương đương 30 - 40 kg, vì thế chiến sĩ sử dụng cây bom ngoài lòng dũng cảm cần có sức khỏe để nắm chặt cán bom dưới sự yểm trợ về hỏa lực của đồng đội lao mạnh bom vào vị trí đã chọn là phần hông xe dưới tháp pháo giáp buồng lái, nơi gần thùng nhiên liệu của xe tăng hay xe bọc thép.</p>
+  </div>
+
+  <figure class="tank reveal" id="tank">
+    <p class="tk-note"><b>Vị trí lao bom:</b> hông xe dưới tháp pháo, giáp buồng lái, gần thùng nhiên liệu</p>
+    <svg viewBox="0 0 640 262" role="img" aria-label="Vị trí lao bom: phần hông xe dưới tháp pháo, giáp buồng lái, gần thùng nhiên liệu">
+      <defs>
+        <linearGradient id="tkA" x2="0" y2="1"><stop offset="0" stop-color="#7c8068"/><stop offset="1" stop-color="#4c503f"/></linearGradient>
+        <linearGradient id="tkB" x2="0" y2="1"><stop offset="0" stop-color="#8b8f75"/><stop offset="1" stop-color="#585c49"/></linearGradient>
+        <linearGradient id="tkC" x2="0" y2="1"><stop offset="0" stop-color="#34372b"/><stop offset="1" stop-color="#1e2018"/></linearGradient>
+      </defs>
+      <ellipse cx="310" cy="240" rx="270" ry="9" fill="rgba(35,29,22,.18)"/>
+      <path d="M92,160 H520 Q560,160 560,184 Q560,198 540,206 L478,232 H112 L64,204 Q50,196 54,180 Q60,160 92,160 Z" fill="url(#tkC)"/>
+      <path d="M92,160 H520 Q560,160 560,184 Q560,198 540,206 L478,232 H112 L64,204 Q50,196 54,180 Q60,160 92,160 Z" class="tk-link"/>
+      <path d="M92,160 H520 Q560,160 560,184 Q560,198 540,206 L478,232 H112 L64,204 Q50,196 54,180 Q60,160 92,160 Z" class="tk-link2"/>
+      <g class="tk-w"><g><circle cx="86" cy="184" r="17" class="w1"/><circle cx="86" cy="184" r="12.6" class="w2"/><circle cx="86" cy="184" r="4.4" class="w3"/><g class="w4"><circle cx="94.5" cy="184.0" r="1.5"/><circle cx="90.2" cy="191.4" r="1.5"/><circle cx="81.8" cy="191.4" r="1.5"/><circle cx="77.5" cy="184.0" r="1.5"/><circle cx="81.8" cy="176.6" r="1.5"/><circle cx="90.2" cy="176.6" r="1.5"/></g></g><g><circle cx="530" cy="182" r="18" class="w1"/><circle cx="530" cy="182" r="13.3" class="w2"/><circle cx="530" cy="182" r="4.7" class="w3"/><g class="w4"><circle cx="539.0" cy="182.0" r="1.5"/><circle cx="534.5" cy="189.8" r="1.5"/><circle cx="525.5" cy="189.8" r="1.5"/><circle cx="521.0" cy="182.0" r="1.5"/><circle cx="525.5" cy="174.2" r="1.5"/><circle cx="534.5" cy="174.2" r="1.5"/></g></g><g><circle cx="150" cy="203" r="22" class="w1"/><circle cx="150" cy="203" r="16.3" class="w2"/><circle cx="150" cy="203" r="5.7" class="w3"/><g class="w4"><circle cx="161.0" cy="203.0" r="1.5"/><circle cx="155.5" cy="212.5" r="1.5"/><circle cx="144.5" cy="212.5" r="1.5"/><circle cx="139.0" cy="203.0" r="1.5"/><circle cx="144.5" cy="193.5" r="1.5"/><circle cx="155.5" cy="193.5" r="1.5"/></g></g><g><circle cx="206" cy="203" r="22" class="w1"/><circle cx="206" cy="203" r="16.3" class="w2"/><circle cx="206" cy="203" r="5.7" class="w3"/><g class="w4"><circle cx="217.0" cy="203.0" r="1.5"/><circle cx="211.5" cy="212.5" r="1.5"/><circle cx="200.5" cy="212.5" r="1.5"/><circle cx="195.0" cy="203.0" r="1.5"/><circle cx="200.5" cy="193.5" r="1.5"/><circle cx="211.5" cy="193.5" r="1.5"/></g></g><g><circle cx="262" cy="203" r="22" class="w1"/><circle cx="262" cy="203" r="16.3" class="w2"/><circle cx="262" cy="203" r="5.7" class="w3"/><g class="w4"><circle cx="273.0" cy="203.0" r="1.5"/><circle cx="267.5" cy="212.5" r="1.5"/><circle cx="256.5" cy="212.5" r="1.5"/><circle cx="251.0" cy="203.0" r="1.5"/><circle cx="256.5" cy="193.5" r="1.5"/><circle cx="267.5" cy="193.5" r="1.5"/></g></g><g><circle cx="318" cy="203" r="22" class="w1"/><circle cx="318" cy="203" r="16.3" class="w2"/><circle cx="318" cy="203" r="5.7" class="w3"/><g class="w4"><circle cx="329.0" cy="203.0" r="1.5"/><circle cx="323.5" cy="212.5" r="1.5"/><circle cx="312.5" cy="212.5" r="1.5"/><circle cx="307.0" cy="203.0" r="1.5"/><circle cx="312.5" cy="193.5" r="1.5"/><circle cx="323.5" cy="193.5" r="1.5"/></g></g><g><circle cx="374" cy="203" r="22" class="w1"/><circle cx="374" cy="203" r="16.3" class="w2"/><circle cx="374" cy="203" r="5.7" class="w3"/><g class="w4"><circle cx="385.0" cy="203.0" r="1.5"/><circle cx="379.5" cy="212.5" r="1.5"/><circle cx="368.5" cy="212.5" r="1.5"/><circle cx="363.0" cy="203.0" r="1.5"/><circle cx="368.5" cy="193.5" r="1.5"/><circle cx="379.5" cy="193.5" r="1.5"/></g></g><g><circle cx="430" cy="203" r="22" class="w1"/><circle cx="430" cy="203" r="16.3" class="w2"/><circle cx="430" cy="203" r="5.7" class="w3"/><g class="w4"><circle cx="441.0" cy="203.0" r="1.5"/><circle cx="435.5" cy="212.5" r="1.5"/><circle cx="424.5" cy="212.5" r="1.5"/><circle cx="419.0" cy="203.0" r="1.5"/><circle cx="424.5" cy="193.5" r="1.5"/><circle cx="435.5" cy="193.5" r="1.5"/></g></g></g>
+      <g class="tk-w"><g><circle cx="220" cy="170" r="7" class="w1"/><circle cx="220" cy="170" r="5.2" class="w2"/><circle cx="220" cy="170" r="1.8" class="w3"/><g class="w4"><circle cx="223.5" cy="170.0" r="1.5"/><circle cx="221.8" cy="173.0" r="1.5"/><circle cx="218.2" cy="173.0" r="1.5"/><circle cx="216.5" cy="170.0" r="1.5"/><circle cx="218.2" cy="167.0" r="1.5"/><circle cx="221.8" cy="167.0" r="1.5"/></g></g><g><circle cx="330" cy="170" r="7" class="w1"/><circle cx="330" cy="170" r="5.2" class="w2"/><circle cx="330" cy="170" r="1.8" class="w3"/><g class="w4"><circle cx="333.5" cy="170.0" r="1.5"/><circle cx="331.8" cy="173.0" r="1.5"/><circle cx="328.2" cy="173.0" r="1.5"/><circle cx="326.5" cy="170.0" r="1.5"/><circle cx="328.2" cy="167.0" r="1.5"/><circle cx="331.8" cy="167.0" r="1.5"/></g></g><g><circle cx="420" cy="170" r="7" class="w1"/><circle cx="420" cy="170" r="5.2" class="w2"/><circle cx="420" cy="170" r="1.8" class="w3"/><g class="w4"><circle cx="423.5" cy="170.0" r="1.5"/><circle cx="421.8" cy="173.0" r="1.5"/><circle cx="418.2" cy="173.0" r="1.5"/><circle cx="416.5" cy="170.0" r="1.5"/><circle cx="418.2" cy="167.0" r="1.5"/><circle cx="421.8" cy="167.0" r="1.5"/></g></g></g>
+      <path d="M66,150 L84,112 L118,106 H476 L548,134 L572,150 V162 H60 Z" fill="url(#tkA)" class="tk-e"/>
+      <path d="M60,150 H572" class="tk-l"/><path d="M118,106 L112,150 M476,106 L470,150 M150,150 V112 M400,150 V112" class="tk-l"/>
+      <g class="tk-r"><circle cx="150" cy="128" r="1.6"/><circle cx="175" cy="128" r="1.6"/><circle cx="200" cy="128" r="1.6"/><circle cx="225" cy="128" r="1.6"/><circle cx="250" cy="128" r="1.6"/><circle cx="275" cy="128" r="1.6"/><circle cx="300" cy="128" r="1.6"/><circle cx="325" cy="128" r="1.6"/><circle cx="350" cy="128" r="1.6"/><circle cx="375" cy="128" r="1.6"/><circle cx="400" cy="128" r="1.6"/><circle cx="425" cy="128" r="1.6"/><circle cx="450" cy="128" r="1.6"/><circle cx="475" cy="128" r="1.6"/></g>
+      <path d="M90,118 h22 l-3,24 h-28z M486,118 l34,12 v12 h-36z" class="tk-p"/>
+      <path d="M124,98 h62 v8 h-62z" class="tk-p"/><path d="M130,98 v8 M140,98 v8 M150,98 v8 M160,98 v8 M170,98 v8 M180,98 v8" class="tk-l"/>
+      <path d="M206,106 L216,64 Q219,54 230,53 L356,50 Q372,50 382,62 L402,92 L404,106 Z" fill="url(#tkB)" class="tk-e"/>
+      <path d="M248,53 v-10 q0,-6 6,-6 h44 q6,0 6,6 v9z" fill="url(#tkB)" class="tk-e"/><path d="M256,44 h40" class="tk-l"/>
+      <path d="M380,62 h22 q8,0 8,8 v16 q0,8 -8,8 h-6z" fill="url(#tkA)" class="tk-e"/>
+      <path d="M410,73 H566 v9 H410 z" fill="url(#tkC)"/><path d="M566,70 h18 v15 h-18z" fill="url(#tkC)"/><path d="M412,75.500 H582" stroke="#9a9e84" stroke-width="1.4"/>
+      <path d="M500,120 h30 v5 h-30z" fill="url(#tkC)"/>
+      <path d="M226,53 L218,4" stroke="#3a3d30" stroke-width="1.6"/>
+      <path d="M236,70 h30 v20 h-30z" class="tk-p"/><circle cx="330" cy="78" r="6" class="tk-p"/>
+      <g class="tk-target"><circle cx="290" cy="130" r="25"/><circle cx="290" cy="130" r="9"/><path d="M290,96 V112 M290,148 V164 M256,130 H272 M308,130 H324"/></g>
+      <path d="M60,8 L262,114" class="tk-arrow"/>
+    </svg>
+    <p class="tk-note2">Lực kích nổ cần tương đương 30 – 40 kg</p>
+    <figcaption>Vị trí lao bom vào xe tăng, xe bọc thép. – Hình minh họa</figcaption>
+  </figure>
+</section>
+
+<section class="moment-big" data-scene="novel" id="sacrifice">
+  <div class="mb-inner">
+    <p class="mb-text">Bom nổ gây áp lực cháy nổ rất lớn, mục tiêu bị tiêu diệt nhưng người chiến sĩ cũng chấp nhận hy sinh!</p>
+  </div>
+</section>
+
+<section class="paper">
+  <figure class="fig wide reveal">
+    <div class="pframe land"><img src="assets/img/bom-ba-cang-hang-dau.jpg" width="660" height="371" alt="Chiến sĩ cảm tử Nguyễn Văn Thiềng ôm bom ba càng chặn chiến xa Pháp tại phố Hàng Đậu" loading="lazy" decoding="async" data-parallax=".08"></div>
+    <figcaption>Chiến sĩ cảm tử Liên khu I Nguyễn Văn Thiềng (Trần Thành) ôm bom ba càng chặn chiến xa Pháp tại phố Hàng Đậu, tháng 12/1946. – Ảnh tư liệu: Wikimedia Commons</figcaption>
+  </figure>
+  <div class="col">
+    <p class="reveal">Theo số liệu chưa đầy đủ của Trung đoàn Thủ đô, có 93 cây bom ba càng được công binh xưởng Liên khu 10 sản xuất. Trong số này quân ta đã sử dụng 47 cây, 35 chiến sĩ cảm tử đã hy sinh khi đánh bom. Hiện nay, chỉ còn sót lại một cây bom ba càng đang được Bảo tàng Lịch sử Quân sự Việt Nam lưu giữ.</p>
+  </div>
+</section>
+
+<!-- Biểu đồ: 93 – 47 – 35 – 1 -->
+<section class="tally" id="tally" data-scene="fire">
+  <div class="tally-sticky">
+    <div class="tally-box">
+      <p class="tag">Theo số liệu chưa đầy đủ của Trung đoàn Thủ đô</p>
+      <div class="tally-head"><b id="tallyNum">93</b><span id="tallyLab">cây bom ba càng được công binh xưởng Liên khu 10 sản xuất</span></div>
+      <div class="tally-grid" id="tallyGrid" aria-hidden="true"></div>
+      <div class="tally-people" id="tallyPeople" aria-hidden="true"></div>
+      <ul class="tally-key">
+        <li><i class="k-made"></i>Được sản xuất</li><li><i class="k-used"></i>Đã sử dụng</li><li><i class="k-fallen"></i>Chiến sĩ cảm tử hy sinh</li><li><i class="k-left"></i>Còn lại</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tally-steps">
+    <div class="tstep" data-s="0"></div>
+    <div class="tstep" data-s="1"></div>
+    <div class="tstep" data-s="2"></div>
+    <div class="tstep" data-s="3"></div>
+  </div>
+</section>
+
+<!-- Khu hiện vật 3D -->
+<section class="appendix" aria-label="Hiện vật chiến sĩ ôm bom ba càng">
+  <div class="artifact">
+    <div class="art-text">
+      <p class="tag">Mô hình 3D</p>
+      <h3>Chiến sĩ ôm bom ba càng</h3>
+      <p class="art-src" id="artSrc">Ảnh tư liệu: chiến sĩ cảm tử ôm bom ba càng tại phố Hàng Đậu, tháng 12/1946</p>
+      <div id="artUi" hidden>
+        <p class="art-help">Kéo để xoay · bấm vào mô hình rồi cuộn chuột, hoặc chụm hai ngón, để phóng to · bấm đúp để về góc nhìn ban đầu.</p>
+        <ul class="art-controls">
+          <li><button type="button" class="pill" id="artRotate" aria-pressed="true">Tự xoay</button></li>
+          <li><button type="button" class="pill" id="artReset">Góc nhìn ban đầu</button></li>
+          <li><button type="button" class="pill" id="artFull">Toàn màn hình</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="art-stage" id="artStage">
+      <div class="art-placeholder" id="artPlaceholder">
+        <img src="assets/img/bom-ba-cang-1946.jpg" width="640" height="452" alt="Chiến sĩ cảm tử ôm bom ba càng trên đường phố Hà Nội, năm 1946" loading="lazy" decoding="async">
+        <div class="ph-drop" id="phDrop" hidden>Chế độ biên tập: thả file <b>.glb</b> vào đây để xem thử mô hình</div>
+      </div>
+      <canvas id="artCanvas" aria-label="Mô hình 3D chiến sĩ ôm bom ba càng, có thể xoay bằng chuột hoặc cảm ứng"></canvas>
+      <div class="art-loading" id="artLoading" hidden><span></span>Đang tải mô hình… <b id="artPct">0%</b></div>
+      <p class="art-cap" id="artCap">Chiến sĩ cảm tử ôm bom ba càng trên đường phố Hà Nội (1946). – Ảnh tư liệu: Wikimedia Commons</p>
+    </div>
+  </div>
+</section>
+
+<section class="paper paper-end" data-scene="dawn">
+  <div class="col">
+    <p class="reveal">Sau khi rút ra vùng kháng chiến, Bác Hồ đã chỉ thị không sản xuất bom ba càng nữa bởi sự hy sinh, mất mát là quá lớn. Những người nhận nhiệm vụ đánh bom ba càng ra đi đều không trở về. Họ còn rất trẻ, người lớn tuổi cũng chỉ mới ngoài 20. Khi ra trận, sự sống và cái chết rất mong manh, nhưng với nhiệm vụ ôm bom ba càng lao vào xe tăng địch thì người chiến sĩ đã thấy trước sự hy sinh.</p>
+    <p class="reveal">Hình ảnh những chiến sĩ cảm tử quân Thủ đô đánh bom ba càng đã được ghi vào sử sách, được tạc thành những cụm tượng đài, trở thành tấm gương, niềm tự hào và động lực cho thế hệ trẻ Việt Nam noi theo.</p>
+  </div>
+</section>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ảnh phóng to" hidden><img alt=""><p></p><button type="button" aria-label="Đóng ảnh phóng to">×</button></div>
+
+<script src="assets/config.js?v=30"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/story.js?v=30"></script>
+<script type="module" src="assets/scene3d.js?v=31"></script>
+</body>
+</html>
