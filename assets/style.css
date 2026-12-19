@@ -193,6 +193,7 @@ figcaption{font:400 13.5px/1.5 var(--sans);color:var(--muted);margin-top:12px;pa
 .names small{display:block;font:500 12px var(--sans);color:var(--muted);letter-spacing:.04em}
 .names b{display:block;font:700 19px/1.25 var(--display);color:var(--text);margin-top:6px}
 .names li:last-child b{color:var(--red)}
+.names em{display:block;font:italic 400 14px/1.35 var(--serif);color:var(--muted);margin-top:2px}
 
 /* phù hiệu theo cấp bậc */
 .ranks{max-width:900px;margin:56px auto}
@@ -208,9 +209,12 @@ figcaption{font:400 13.5px/1.5 var(--sans);color:var(--muted);margin-top:12px;pa
 .rb-star{fill:#f2c94c}
 .rb-silver{fill:#c5ccd3}
 .rb-gold{fill:#d9a85b}
-.rb-pine path{fill:none;stroke:#3f7d4f;stroke-width:2.4;stroke-linecap:round}
-.rank[aria-selected=true] .rb-pine path{stroke:#6fbf7f}
-.rb-pine .rb-tie{stroke:#d9a85b!important;stroke-width:3!important}
+.rb-pine path{fill:none;stroke:#e0b04a;stroke-width:1.9;stroke-linecap:round}
+.rb-pine .rb-stem{stroke:#b98a2c;stroke-width:2.6}
+.rb-pine .rb-tie{stroke:#c99a32;stroke-width:2.6}
+.rb-pine .rb-knot{fill:#e0b04a;stroke:#9c7320;stroke-width:1}
+.rank[aria-selected=true] .rb-pine path{stroke:#f2c766}
+.rank[aria-selected=true] .rb-pine .rb-stem{stroke:#d9a640}
 
 /* áo trấn thủ */
 .vest{max-width:900px;margin:56px auto;text-align:center}

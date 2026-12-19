@@ -98,7 +98,7 @@
   const cells = Array.from({ length: 93 }, () => { const i = document.createElement('i'); grid.appendChild(i); return i; });
   for (let k = 0; k < 35; k++) people.appendChild(document.createElement('i'));
   const TSTEPS = [
-    ['93', 'cây bom ba càng được công binh xưởng Liên khu 10 sản xuất'],
+    ['93', 'cây bom ba càng được công binh xưởng Chiến khu XI sản xuất'],
     ['47', 'cây đã được quân ta sử dụng'],
     ['35', 'chiến sĩ cảm tử đã hy sinh khi đánh bom'],
     ['1', 'cây bom ba càng còn sót lại, đang được Bảo tàng Lịch sử Quân sự Việt Nam lưu giữ'],
